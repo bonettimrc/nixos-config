@@ -170,6 +170,7 @@
     # - Set to `false` if you want the traditional proprietary drivers.
     open = false;
 
+    powerManagement.enable = true;
     package = config.boot.kernelPackages.nvidiaPackages.latest;
   };
 
