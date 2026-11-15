@@ -21,6 +21,33 @@ Werever possible, vim-style keybinds are used.
 
 They are downloaded from my [Wallhaven](https://wallhaven.cc) profile through the `download-wallpapers.sh` script.
 
+## Installation
+
+> [!WARNING]  
+> I have not tried these instructions, but in theory they should work.
+
+Burn a [NixOS installation image](https://nixos.org/download/#nixos) on a USB stick, boot into it, then:
+
+```bash
+git clone https://github.com/bonettimrc/nixos-config.git /tmp/nixos-config
+cd /tmp/nixos-config
+```
+
+The configuration installs by default on `/dev/sda`, if your disk has a different name, edit `hosts/<hostname>/disko.nix` accordingly.
+
+```bash
+sudo nix --experimental-features "nix-command flakes" run github:nix-community/disko -- --mode disko ./hosts/<hostname>/disko.nix
+sudo nixos-install --flake .#<hostname>
+```
+
+When the installation finishes, it should ask you to set a `root` password, after that you can reboot (the default password for `marco` is `reca`).
+Lastly, when you boot into the newly installed system, you have to clone the repository again to be able to make edits (and to make files that are syslinked from there available):
+
+```bash
+cd ~/nixos-config
+git clone https://github.com/bonettimrc/nixos-config.git .
+```
+
 ## Usage
 
 To start Hyprland:
@@ -29,7 +56,7 @@ To start Hyprland:
 uwsm start hyprland-uwsm.desktop
 ```
 
-To update when the repository changes:
+To update when you make changes to the config:
 
 ```bash
 sudo nixos-rebuild switch --flake ~/nixos-config#leto-ii
