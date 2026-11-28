@@ -24,6 +24,9 @@ hl.config({
 
         layout = "master",
     },
+    render = {
+        direct_scanout = 0,
+    },
 
     decoration = {
         rounding       = 10,

@@ -44,6 +44,7 @@
           ".config/librewolf"
           ".config/vesktop"
           ".config/VSCodium"
+          ".config/heroic"
           ".vscode-oss"
           ".steam"
           "Documents"

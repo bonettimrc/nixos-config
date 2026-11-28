@@ -80,10 +80,12 @@
   # Enable sound.
   # services.pulseaudio.enable = true;
   # OR
-  # services.pipewire = {
-  #   enable = true;
-  #   pulse.enable = true;
-  # };
+  services.pipewire = {
+    alsa.enable = true;
+    alsa.support32Bit = true;
+    enable = true;
+    pulse.enable = true;
+  };
 
   # Enable touchpad support (enabled default in most desktopManager).
   # services.libinput.enable = true;
@@ -174,14 +176,25 @@
     package = config.boot.kernelPackages.nvidiaPackages.latest;
   };
 
+  # Background utility that boosts performance while a game is running
+  programs.gamemode.enable = true;
+
   # Steam
   programs.steam = {
     enable = true;
-    # This automatically downloads and registers Proton-GE for Steam:
+
+    extraPackages = with pkgs; [
+      gamemode # Needed to expose gamemode binaries to Steam
+    ];
     extraCompatPackages = with pkgs; [
       proton-ge-bin
     ];
   };
+
+  # Redundant with powermode, here just in case...
+  powerManagement.cpuFreqGovernor = "performance";
+  # If memory is full, compress inactive memory
+  zramSwap.enable = true;
 
   hardware.keyboard.qmk.enable = true;
   services.udev.extraRules = ''

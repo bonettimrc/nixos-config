@@ -88,6 +88,9 @@ in
     gnumake
     texliveFull
     prismlauncher
+    # TODO: add wireshark
+    anki
+    qbittorrent
     (python3.withPackages (
       ps: with ps; [
         jupyter
@@ -391,6 +394,10 @@ in
       environment = [ ];
     };
     settings = {
+      general.idle = {
+        lockBeforeSleep = false;
+        timeouts = [ ];
+      };
       bar.statusIcons = [
         {
           id = "lockStatus";
@@ -537,4 +544,14 @@ in
     };
   };
   xdg.portal.extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
+
+  # Cursor
+  home.pointerCursor = {
+    enable = true;
+    name = "breeze_cursors";
+    package = pkgs.kdePackages.breeze;
+    size = 24;
+    gtk.enable = true; # app GTK
+    x11.enable = true; # Xwayland (Steam, Heroic, ecc.)
+  };
 }
